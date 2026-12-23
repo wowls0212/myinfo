@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>박재진 | 프론트엔드 개발자</title>
-<meta name="description" content="프론트엔드 개발자 포트폴리오" />
+<title>박재진 | 금융전산 개발자</title>
+<meta name="description" content="금융전산 개발자 박재진의 포트폴리오" />
 <style>
   :root {
     --bg: #0b0d12;
@@ -18,6 +18,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
+    word-break: keep-all;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     background: var(--bg);
     color: var(--text);
@@ -46,11 +47,13 @@
     display: flex; align-items: center;
     padding: 80px 0;
   }
+  .hero .container { width: 100%; }
   .hero .tag {
     display: inline-block; padding: 6px 14px; border-radius: 999px;
     border: 1px solid var(--border); color: var(--accent2); font-size: 14px; margin-bottom: 24px;
   }
   .hero h1 {
+    word-break: keep-all;
     font-size: clamp(36px, 6vw, 64px); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 20px;
   }
   .hero h1 span {
@@ -78,6 +81,20 @@
     border: 1px solid var(--border); font-size: 14px;
   }
 
+  .stack-title { font-size: 20px; margin-bottom: 20px; }
+  .skill-title { font-size: 14px; font-weight: 600; color: var(--muted); margin: 20px 0 10px; }
+
+  .timeline { list-style: none; }
+  .timeline li {
+    display: grid; grid-template-columns: 180px 1fr; gap: 24px;
+    padding: 24px 0; border-bottom: 1px solid var(--border);
+  }
+  .timeline li:first-child { padding-top: 0; }
+  .timeline li:last-child { border-bottom: none; }
+  .timeline .date { color: var(--accent2); font-size: 15px; }
+  .timeline h4 { font-size: 18px; }
+  .timeline p { color: var(--muted); }
+
   .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
   .project {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -85,12 +102,12 @@
     display: flex; flex-direction: column;
   }
   .project:hover { transform: translateY(-4px); border-color: var(--accent); }
-  .project .thumb {
-    height: 140px; border-radius: 10px; margin-bottom: 20px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2)); opacity: .85;
-  }
+  .project .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .project .features { color: var(--muted); font-size: 14px; padding-left: 18px; margin-bottom: 20px; flex: 1; }
+  .project .features li { margin-bottom: 6px; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 16px; }
   .project h3 { font-size: 20px; margin-bottom: 8px; }
-  .project p { color: var(--muted); font-size: 15px; margin-bottom: 16px; flex: 1; }
+  .project p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
   .project .stack { font-size: 13px; color: var(--accent2); margin-bottom: 16px; }
   .project .link { font-size: 14px; color: var(--accent); font-weight: 600; }
 
@@ -111,6 +128,7 @@
     nav a { margin-left: 14px; font-size: 14px; }
     .about-grid { grid-template-columns: 1fr; gap: 32px; }
     section { padding: 72px 0; }
+    .timeline li { grid-template-columns: 1fr; gap: 4px; }
   }
   @media (max-width: 480px) {
     nav a:not(:last-child) { display: none; }
@@ -124,6 +142,7 @@
     <a href="#" class="logo">박재진</a>
     <nav>
       <a href="#about">소개</a>
+      <a href="#career">이력</a>
       <a href="#projects">프로젝트</a>
       <a href="#contact">연락처</a>
     </nav>
@@ -133,9 +152,9 @@
 <main>
   <section class="hero" style="border:none;">
     <div class="container reveal">
-      <span class="tag">👋 새로운 프로젝트에 열려 있습니다</span>
-      <h1>안녕하세요,<br/><span>프론트엔드 개발자</span> 박재진입니다</h1>
-      <p>사용자 경험을 중심에 두고, 깔끔하고 빠른 웹 서비스를 만듭니다. 아이디어를 실제로 동작하는 제품으로 바꾸는 일을 즐깁니다.</p>
+      <span class="tag">금융전산 개발 · 유지보수</span>
+      <h1>안녕하세요,<br/><span>금융전산 개발자</span> 박재진입니다</h1>
+      <p>웨인테크놀로지에서 금융전산 시스템을 개발하고 유지보수합니다. 팀 프로젝트에서는 Java와 Spring으로 화면부터 데이터베이스까지 구현했습니다.</p>
       <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
       <a href="#contact" class="btn btn-ghost">연락하기</a>
     </div>
@@ -145,24 +164,71 @@
     <div class="container about-grid">
       <div class="reveal">
         <h2>About Me</h2>
-        <p class="sub" style="margin-bottom:24px;">코드로 문제를 해결하는 과정을 좋아합니다.</p>
-        <p>대학에서 컴퓨터공학을 전공했고, 이후 여러 스타트업과 개인 프로젝트에서 웹 서비스를 설계하고 구현해 왔습니다.</p>
-        <p>작은 디테일이 쌓여 좋은 경험이 된다고 믿으며, 성능과 접근성을 함께 챙기는 개발을 지향합니다.</p>
+        <p class="sub" style="margin-bottom:24px;">통계와 경영을 전공한 금융전산 개발자입니다.</p>
+        <p>통계학을 전공하고 경영학을 복수전공했습니다. 장교로 복무해 중위로 전역했습니다.</p>
+        <p>두 번의 웹 팀 프로젝트를 거쳐, 2025년 8월부터 웨인테크놀로지에서 금융전산 시스템의 개발과 유지보수를 맡고 있습니다.</p>
       </div>
       <div class="reveal">
-        <h2 style="font-size:20px; margin-bottom:20px;">Tech Stack</h2>
+        <h3 class="stack-title">Tech Stack</h3>
+        <h4 class="skill-title">Backend</h4>
         <div class="skills">
-          <span class="skill">HTML / CSS</span>
+          <span class="skill">Java</span>
+          <span class="skill">Spring</span>
+          <span class="skill">Spring Boot</span>
+          <span class="skill">Spring Security</span>
+          <span class="skill">JPA</span>
+          <span class="skill">MyBatis</span>
+        </div>
+        <h4 class="skill-title">Database</h4>
+        <div class="skills">
+          <span class="skill">Oracle</span>
+          <span class="skill">PostgreSQL</span>
+        </div>
+        <h4 class="skill-title">Frontend</h4>
+        <div class="skills">
           <span class="skill">JavaScript</span>
-          <span class="skill">TypeScript</span>
-          <span class="skill">React</span>
-          <span class="skill">Next.js</span>
-          <span class="skill">Node.js</span>
-          <span class="skill">Tailwind CSS</span>
+          <span class="skill">jQuery</span>
+          <span class="skill">HTML / CSS</span>
+          <span class="skill">JSP</span>
+          <span class="skill">Thymeleaf</span>
+        </div>
+        <h4 class="skill-title">Tools</h4>
+        <div class="skills">
           <span class="skill">Git</span>
-          <span class="skill">Figma</span>
+          <span class="skill">Docker</span>
+          <span class="skill">Tomcat</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="container reveal">
+      <h2>Career</h2>
+      <p class="sub">경력과 학력입니다.</p>
+      <ul class="timeline">
+          <li>
+            <span class="date">2025.08 – 재직 중</span>
+            <div>
+              <h4>웨인테크놀로지</h4>
+              <p>금융전산 개발 및 유지보수</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">군 경력</span>
+            <div>
+              <h4>장교 복무</h4>
+              <p>중위 전역</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">학력</span>
+            <div>
+              <h4>통계학과</h4>
+              <p>경영학과 복수전공</p>
+            </div>
+          </li>
+      </ul>
     </div>
   </section>
 
@@ -170,29 +236,53 @@
     <div class="container">
       <div class="reveal">
         <h2>Projects</h2>
-        <p class="sub">최근에 진행한 작업들입니다.</p>
+        <p class="sub">직접 참여해 만든 프로젝트입니다.</p>
       </div>
       <div class="projects">
         <article class="project reveal">
-          <div class="thumb"></div>
-          <h3>할 일 관리 앱</h3>
-          <p>드래그 앤 드롭으로 작업을 정리하고, 로컬 저장소에 데이터를 보관하는 칸반 보드 앱입니다.</p>
-          <div class="stack">React · TypeScript · Zustand</div>
-          <a href="#" class="link">자세히 보기 →</a>
+          <div class="meta">2025.06 – 2025.07 · 3인 팀 · 프론트엔드/백엔드</div>
+          <h3>ONTRIP</h3>
+          <p>여행지, 항공권, 숙소, 날씨를 한곳에서 찾아보고 여행 경로까지 짜는 여행 정보 통합 서비스입니다.</p>
+          <ul class="features">
+            <li>국가별 항공권·숙소 조회</li>
+            <li>카카오맵으로 여행 경로를 만들고 드래그로 순서 변경</li>
+            <li>Open-Meteo API로 도시별 날씨 예보 제공</li>
+            <li>여행지·패키지·WIFI 상품 좋아요와 모아보기</li>
+          </ul>
+          <div class="stack">Java · Spring · MyBatis · Oracle · jQuery · Python</div>
+          <div class="project-links">
+            <a href="https://github.com/wowls0212/ONTRIP" class="link" target="_blank" rel="noopener">GitHub →</a>
+          </div>
         </article>
         <article class="project reveal">
-          <div class="thumb" style="background: linear-gradient(135deg, #f472b6, #7c9cff);"></div>
-          <h3>날씨 대시보드</h3>
-          <p>위치 기반으로 현재 날씨와 주간 예보를 차트로 보여주는 반응형 대시보드입니다.</p>
-          <div class="stack">Next.js · Chart.js · REST API</div>
-          <a href="#" class="link">자세히 보기 →</a>
+          <div class="meta">2025.04 – 2025.05 · 4인 팀 · 팀장 · 프론트엔드/백엔드</div>
+          <h3>나랑같이 놀쥬</h3>
+          <p>반려동물 정보와 일상을 나누는 커뮤니티입니다. Spring으로 만든 뒤 Spring Boot 버전도 구현했습니다.</p>
+          <ul class="features">
+            <li>정보 공유, 자랑, 중고 나눔 게시판</li>
+            <li>동물·품목별 상품 분류와 산책 장소 추천</li>
+            <li>게시글 추천 수에 따른 메인 노출</li>
+            <li>신고 접수와 회원·공지 관리자 기능</li>
+          </ul>
+          <div class="stack">Java · Spring · Spring Boot · JPA · MyBatis · Spring Security · Oracle</div>
+          <div class="project-links">
+            <a href="https://github.com/wowls0212/noljyu-project" class="link" target="_blank" rel="noopener">Spring 버전 →</a>
+            <a href="https://github.com/wowls0212/noljyuboot" class="link" target="_blank" rel="noopener">Spring Boot 버전 →</a>
+          </div>
         </article>
         <article class="project reveal">
-          <div class="thumb" style="background: linear-gradient(135deg, #3ee0b5, #22c55e);"></div>
-          <h3>개인 블로그</h3>
-          <p>Markdown으로 글을 작성하면 정적 페이지로 빌드되는 블로그입니다. 검색과 다크 모드를 지원합니다.</p>
-          <div class="stack">Next.js · MDX · Vercel</div>
-          <a href="#" class="link">자세히 보기 →</a>
+          <div class="meta">2026.04 시작 · 진행 중</div>
+          <h3>stock</h3>
+          <p>주식 종목을 조회하는 서비스를 목표로 시작한 프로젝트입니다. 현재 개발 환경과 기본 구조를 갖춘 단계입니다.</p>
+          <ul class="features">
+            <li>Docker Compose로 앱과 DB를 함께 실행하는 환경 구성</li>
+            <li>빌드와 실행을 나눈 멀티 스테이지 Dockerfile</li>
+            <li>JPA로 종목 데이터 구조 설계</li>
+          </ul>
+          <div class="stack">Java 17 · Spring Boot · JPA · PostgreSQL · Docker</div>
+          <div class="project-links">
+            <a href="https://github.com/wowls0212/stock" class="link" target="_blank" rel="noopener">GitHub →</a>
+          </div>
         </article>
       </div>
     </div>
@@ -201,11 +291,10 @@
   <section id="contact" class="contact">
     <div class="container reveal">
       <h2>Contact</h2>
-      <p>새로운 기회나 협업 제안은 언제든 환영합니다.</p>
+      <p>궁금한 점이 있으면 편하게 연락 주세요.</p>
       <a href="mailto:wowls0212@naver.com" class="email">wowls0212@naver.com</a>
       <div class="links">
-        <a href="https://github.com/wowls0212" class="btn btn-ghost">GitHub</a>
-        <a href="#" class="btn btn-ghost">LinkedIn</a>
+        <a href="https://github.com/wowls0212" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
